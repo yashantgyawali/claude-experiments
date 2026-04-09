@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buddha Eyes</title>
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(ellipse 80% 45% at 50% 90%, #2a1100 0%, transparent 55%),
+                radial-gradient(ellipse at center, #160a1a 0%, #07020b 55%, #000 100%);
+        }
+
+        .eyes-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5vw;
+        }
+
+        .eye-svg {
+            height: 82vh;
+            width: auto;
+            overflow: visible;
+            filter:
+                drop-shadow(0 0 10px rgba(136, 206, 2, 0.7))
+                drop-shadow(0 0 40px rgba(136, 206, 2, 0.3))
+                drop-shadow(0 0 100px rgba(136, 206, 2, 0.12));
+        }
+
+        /* Mirror the right eye */
+        .eye-svg.right {
+            transform: scaleX(-1);
+        }
+
+        /* On tall/portrait viewports, constrain width instead */
+        @media (max-aspect-ratio: 3/2) {
+            .eye-svg {
+                height: auto;
+                width: 42vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="eyes-wrapper">
+
+    <!-- LEFT EYE -->
+    <svg class="eye-svg"
+         viewBox="0 0 177 238"
+         xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         overflow="visible">
+        <defs>
+            <radialGradient id="iris-l" cx="42%" cy="38%" r="58%">
+                <stop offset="0%"    stop-color="#ccff28"/>
+                <stop offset="45%"   stop-color="#88CE02"/>
+                <stop offset="100%"  stop-color="#3a5e00"/>
+            </radialGradient>
+            <radialGradient id="pupil-l" cx="38%" cy="33%" r="62%">
+                <stop offset="0%"   stop-color="#383838"/>
+                <stop offset="100%" stop-color="#111"/>
+            </radialGradient>
+            <filter id="filter-l" filterUnits="userSpaceOnUse" x="0" y="62" width="175" height="175">
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+            </filter>
+            <mask id="mask-l" maskUnits="userSpaceOnUse" x="0" y="62" width="175" height="175">
+                <g filter="url(#filter-l)">
+                    <ellipse fill="#FFFFFF" cx="87.5" cy="149.5" rx="87.5" ry="87.5"/>
+                </g>
+            </mask>
+        </defs>
+
+        <!-- Brow rays -->
+        <path class="brm" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M87.5,0L87.5,0c-3,0-5.5,3.6-5.5,8v24c0,4.4,2.5,8,5.5,8l0,0c3,0,5.5-3.6,5.5-8V8C93,3.6,90.5,0,87.5,0z"/>
+        <path class="brr" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M165.2,23.7L165.2,23.7c-2.6-1.5-6.6,0.4-8.8,4.2l-12,20.8c-2.2,3.8-1.9,8.2,0.8,9.7l0,0c2.6,1.5,6.6-0.4,8.8-4.2l12-20.8C168.2,29.6,167.9,25.3,165.2,23.7z"/>
+        <path class="brl" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M9.8,23.8L9.8,23.8c-2.6,1.5-3,5.9-0.8,9.7l12,20.8c2.2,3.8,6.1,5.7,8.8,4.2l0,0c2.6-1.5,3-5.9,0.8-9.7l-12-20.8C16.3,24.1,12.4,22.2,9.8,23.8z"/>
+
+        <g class="eye">
+            <!-- Iris -->
+            <ellipse class="l1" fill="url(#iris-l)" stroke="#1a1a1a" stroke-width="1.5"
+                cx="87.5" cy="149.5" rx="87.5" ry="87.5"/>
+            <!-- Pupil -->
+            <circle class="l2" fill="url(#pupil-l)" cx="88" cy="149" r="50"/>
+            <!-- Gold highlight ring -->
+            <circle class="l3" fill="#F8E81C" cx="88.5" cy="149.5" r="17.5"/>
+            <!-- Specular glint -->
+            <circle fill="rgba(255,255,255,0.6)" cx="76" cy="136" r="6"/>
+            <!-- Eyelid (sweeps down via height attr animation) -->
+            <rect class="lid" y="62" mask="url(#mask-l)" fill="#2D2D2D" width="175" height="175"/>
+        </g>
+    </svg>
+
+    <!-- RIGHT EYE (CSS mirrored) -->
+    <svg class="eye-svg right"
+         viewBox="0 0 177 238"
+         xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         overflow="visible">
+        <defs>
+            <radialGradient id="iris-r" cx="42%" cy="38%" r="58%">
+                <stop offset="0%"    stop-color="#ccff28"/>
+                <stop offset="45%"   stop-color="#88CE02"/>
+                <stop offset="100%"  stop-color="#3a5e00"/>
+            </radialGradient>
+            <radialGradient id="pupil-r" cx="38%" cy="33%" r="62%">
+                <stop offset="0%"   stop-color="#383838"/>
+                <stop offset="100%" stop-color="#111"/>
+            </radialGradient>
+            <filter id="filter-r" filterUnits="userSpaceOnUse" x="0" y="62" width="175" height="175">
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+            </filter>
+            <mask id="mask-r" maskUnits="userSpaceOnUse" x="0" y="62" width="175" height="175">
+                <g filter="url(#filter-r)">
+                    <ellipse fill="#FFFFFF" cx="87.5" cy="149.5" rx="87.5" ry="87.5"/>
+                </g>
+            </mask>
+        </defs>
+
+        <!-- Brow rays -->
+        <path class="brm" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M87.5,0L87.5,0c-3,0-5.5,3.6-5.5,8v24c0,4.4,2.5,8,5.5,8l0,0c3,0,5.5-3.6,5.5-8V8C93,3.6,90.5,0,87.5,0z"/>
+        <path class="brr" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M165.2,23.7L165.2,23.7c-2.6-1.5-6.6,0.4-8.8,4.2l-12,20.8c-2.2,3.8-1.9,8.2,0.8,9.7l0,0c2.6,1.5,6.6-0.4,8.8-4.2l12-20.8C168.2,29.6,167.9,25.3,165.2,23.7z"/>
+        <path class="brl" fill="#2D2D2D" stroke="#2D2D2D"
+            d="M9.8,23.8L9.8,23.8c-2.6,1.5-3,5.9-0.8,9.7l12,20.8c2.2,3.8,6.1,5.7,8.8,4.2l0,0c2.6-1.5,3-5.9,0.8-9.7l-12-20.8C16.3,24.1,12.4,22.2,9.8,23.8z"/>
+
+        <g class="eye">
+            <ellipse class="l1" fill="url(#iris-r)" stroke="#1a1a1a" stroke-width="1.5"
+                cx="87.5" cy="149.5" rx="87.5" ry="87.5"/>
+            <circle class="l2" fill="url(#pupil-r)" cx="88" cy="149" r="50"/>
+            <circle class="l3" fill="#F8E81C" cx="88.5" cy="149.5" r="17.5"/>
+            <circle fill="rgba(255,255,255,0.6)" cx="76" cy="136" r="6"/>
+            <rect class="lid" y="62" mask="url(#mask-r)" fill="#2D2D2D" width="175" height="175"/>
+        </g>
+    </svg>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+    // Fade in on load
+    gsap.from(".eyes-wrapper", {
+        duration: 2.5,
+        opacity: 0,
+        scale: 0.92,
+        transformOrigin: "50% 50%",
+        ease: "power2.out"
+    });
+
+    // Main blink animation — faithful to your original, converted to GSAP 3 syntax
+    gsap.timeline({ repeat: -1, repeatDelay: 4 })
+        .from(".lid",               { duration: 0.2, attr: { height: 0 } })
+        .to([".brl",".brm",".brr"], { duration: 0.1, scaleY: 0.7, transformOrigin: "50% 100%" }, 0)
+        .to(".eye",                 { duration: 0.2, scaleY: 0.8,  transformOrigin: "50% 50%" }, 0)
+        .to(".lid",                 { duration: 0.1, attr: { height: 0 } })
+        .to([".brl",".brm",".brr"], { duration: 0.1, scaleY: 1,   transformOrigin: "50% 100%" }, "-=0.1")
+        .to(".eye",                 { duration: 0.1, scaleY: 1,   transformOrigin: "50% 50%" },  "-=0.1");
+
+    // Subtle breathing pulse — gives a living, meditative quality
+    gsap.to(".eyes-wrapper", {
+        duration: 5,
+        scale: 1.018,
+        transformOrigin: "50% 50%",
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true
+    });
+
+    // Very slow iris shimmer (scale l1 slightly)
+    gsap.to(".l1", {
+        duration: 3.5,
+        scaleX: 1.015,
+        scaleY: 1.015,
+        transformOrigin: "50% 50%",
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.4
+    });
+</script>
+
+</body>
+</html>
